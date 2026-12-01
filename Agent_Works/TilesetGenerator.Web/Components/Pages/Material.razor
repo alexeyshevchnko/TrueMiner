@@ -1,0 +1,191 @@
+@page "/material"
+@inject GeneratorSession S
+
+<h3 style="margin:0 0 8px">Материал тайлсета (общий шаблон)</h3>
+<p class="hintline" style="margin-top:0">Параметры CONTENT применяются только к области ContentMask; цвет Outline — только к OutlineMask; прозрачность — по AlphaMask.</p>
+
+@if (!S.IsLoaded)
+{
+    <p class="err">Атлас не загружен.</p>
+}
+else
+{
+    <div class="two-col">
+        <div class="card">
+            <h3>Палитра CONTENT <span class="hintline">(только ContentMask)</span></h3>
+            <div class="row"><label>Материал: база</label><input type="color" @bind="MatBase" @bind:after="Apply" /></div>
+            <div class="row"><label>Материал: свет</label><input type="color" @bind="MatLight" @bind:after="Apply" /></div>
+            <div class="row"><label>Материал: тень</label><input type="color" @bind="MatDark" @bind:after="Apply" /></div>
+            <div class="row"><label>Детали A</label><input type="color" @bind="DetA" @bind:after="Apply" /></div>
+            <div class="row"><label>Детали B</label><input type="color" @bind="DetB" @bind:after="Apply" /></div>
+            <div class="row"><label>Свет (LightEdge)</label><input type="color" @bind="Le" @bind:after="Apply" /></div>
+
+            <h3 style="margin-top:16px">Фактура CONTENT</h3>
+            <div class="row"><label>Режим материала</label>
+                <select @bind="MaterialMode" @bind:after="Apply">
+                    <option value="Noise">Noise — плавный градиент</option>
+                    <option value="Palette">Palette — квантование по палитре</option>
+                </select>
+            </div>
+            <div class="row"><label>Стиль текстуры</label>
+                <select @bind="Style" @bind:after="Apply">
+                    <option value="Smooth">Smooth — гладкая</option>
+                    <option value="Rocky">Rocky — каменистая</option>
+                    <option value="Fantasy">Fantasy — фантазийная</option>
+                    <option value="Palette">Palette — палитровая</option>
+                </select>
+            </div>
+            <div class="row"><label>Масштаб фактуры, px</label><input type="range" min="1" max="16" @bind="Scale" @bind:after="Apply" /><span class="mono">@Scale</span></div>
+            <div class="row"><label>Интенсивность</label><input type="range" min="0" max="100" @bind="Intensity" @bind:after="Apply" /><span class="mono">@Intensity</span></div>
+            <div class="row"><label>Seed (шум)</label><input type="number" min="0" max="9999" @bind="Seed" @bind:after="Apply" /></div>
+
+            <h3 style="margin-top:16px">Палитра (hex, по одному на строку)</h3>
+            <textarea @bind="PaletteText" @bind:after="Apply" rows="7"
+                      style="width:100%;background:#1b1d21;color:#e6e6e6;border:1px solid #3a3e45;border-radius:6px;font-family:Consolas,monospace;padding:8px"></textarea>
+            <p class="hintline">Используется в режиме Palette: шум квантуется по списку цветов.</p>
+        </div>
+
+        <div class="stack">
+            <div class="card">
+                <h3>OUTLINE <span class="hintline">(только OutlineMask, без эффектов материала)</span></h3>
+                <div class="row"><label>Цвет обводки</label><input type="color" @bind="Outline" @bind:after="Apply" /></div>
+                <div class="row"><label><input type="checkbox" @bind="OutlineOn" @bind:after="Apply" /> Outline включён</label></div>
+                <div class="row"><label><input type="checkbox" @bind="UseMaskOutline" @bind:after="Apply" /> Геометрия из маски</label></div>
+                <p class="hintline">Толщина и форма контура определяются outline_src.png, а не дилатацией.</p>
+
+                <h3 style="margin-top:14px">Прозрачность</h3>
+                <div class="row"><label>Альфа непрозрачных</label><input type="range" min="0" max="255" @bind="OpaqueAlpha" @bind:after="Apply" /><span class="mono">@OpaqueAlpha</span></div>
+                <p class="hintline">Пиксели AlphaMask всегда получают A = 0; чёрный цвет не используется как прозрачность.</p>
+            </div>
+
+            <div class="card">
+                <h3>Пресеты <span class="hintline">(параметры, не отдельные алгоритмы)</span></h3>
+                <div class="row">
+                    <select @bind="PresetIndex">
+                        @for (int i = 0; i < Presets.Count; i++)
+                        {
+                            <option value="@i">@Presets[i].Name</option>
+                        }
+                    </select>
+                    <button class="btn" @onclick="LoadPreset">Загрузить пресет</button>
+                </div>
+                <p class="hintline">1–3 — стили, 4–5 — эталоны Terraria (Dirt / Stone) через общий конвейер.</p>
+            </div>
+
+            <div class="card">
+                <h3>Предпросмотр (кадр #@S.SelectedIndex)</h3>
+                <div class="row">
+                    <div><p class="hintline">Оригинал</p><img class="preview-small" src="/api/original/@(S.SelectedIndex).png" /></div>
+                    <div><p class="hintline">Результат</p><img class="preview-small" src="/api/frame/@(S.SelectedIndex).png?v=@S.Revision" /></div>
+                    <div><p class="hintline">Маски</p><img class="preview-small" src="/api/mask/@(S.SelectedIndex).png?mode=all" /></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Весь атлас</h3>
+                <img class="pixel" style="width:100%;background:#14161a;border:1px solid #3a3e45" src="/api/atlas.png?v=@S.Revision" />
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    List<GeneratorCore.MaterialTemplate> Presets = GeneratorCore.DefaultPresets();
+    int PresetIndex = 0;
+
+    string MatBase = "#976B4B", MatLight = "#BF8F6F", MatDark = "#725138";
+    string Outline = "#1E130C", DetA = "#49393F", DetB = "#A97D5D", Le = "#BF8F6F";
+    string MaterialMode = "Noise";
+    string Style = "Smooth";
+    string PaletteText = "";
+    int Scale = 2, Intensity = 65, Seed = 1, OpaqueAlpha = 255;
+    bool OutlineOn = true, UseMaskOutline = true;
+
+    protected override void OnInitialized()
+    {
+        if (!S.IsLoaded) return;
+        LoadFromTemplate(S.Template);
+    }
+
+    void LoadFromTemplate(GeneratorCore.MaterialTemplate t)
+    {
+        MatBase = Hex(t.MaterialBase);
+        MatLight = Hex(t.MaterialLight);
+        MatDark = Hex(t.MaterialDark);
+        Outline = Hex(t.OutlineColor);
+        DetA = Hex(t.DetailA);
+        DetB = Hex(t.DetailB);
+        Le = Hex(t.LightEdgeColor);
+        MaterialMode = t.MaterialMode;
+        Style = t.Style;
+        Scale = t.TextureScale;
+        Intensity = t.Intensity;
+        Seed = t.Seed;
+        OpaqueAlpha = t.OpaqueAlpha;
+        OutlineOn = t.OutlineEnabled;
+        UseMaskOutline = t.UseMaskOutline;
+        PaletteText = string.Join("\n", t.Palette.Select(Hex));
+        PresetIndex = Math.Max(0, Presets.FindIndex(p => p.Name == t.Name));
+    }
+
+    void LoadPreset()
+    {
+        var p = Presets[PresetIndex].Clone();
+        LoadFromTemplate(p);
+        S.SetTemplate(p);
+    }
+
+    void Apply()
+    {
+        var tpl = Build();
+        S.SetTemplate(tpl);
+    }
+
+    GeneratorCore.MaterialTemplate Build()
+    {
+        var palette = PaletteText
+            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(ParseHex)
+            .Where(c => c.HasValue)
+            .Select(c => c!.Value)
+            .ToList();
+        return new GeneratorCore.MaterialTemplate
+        {
+            Name = $"{Style}/{MaterialMode} (web)",
+            Style = Style,
+            MaterialMode = MaterialMode,
+            MaterialBase = ParseHex(MatBase) ?? System.Drawing.Color.Magenta,
+            MaterialLight = ParseHex(MatLight) ?? System.Drawing.Color.Magenta,
+            MaterialDark = ParseHex(MatDark) ?? System.Drawing.Color.Magenta,
+            OutlineColor = ParseHex(Outline) ?? System.Drawing.Color.Black,
+            DetailA = ParseHex(DetA) ?? System.Drawing.Color.Gray,
+            DetailB = ParseHex(DetB) ?? System.Drawing.Color.LightGray,
+            LightEdgeColor = ParseHex(Le) ?? System.Drawing.Color.White,
+            Palette = palette,
+            TextureScale = Scale,
+            Intensity = Intensity,
+            Seed = Seed,
+            OpaqueAlpha = OpaqueAlpha,
+            OutlineEnabled = OutlineOn,
+            UseMaskOutline = UseMaskOutline,
+            DetailsEnabled = true,
+            LightEdgeEnabled = false,
+        };
+    }
+
+    static string Hex(System.Drawing.Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
+
+    static System.Drawing.Color? ParseHex(string hex)
+    {
+        hex = hex.Trim().TrimStart('#');
+        if (hex.Length != 6) return System.Drawing.Color.Magenta;
+        try
+        {
+            return System.Drawing.Color.FromArgb(255,
+                Convert.ToInt32(hex.Substring(0, 2), 16),
+                Convert.ToInt32(hex.Substring(2, 2), 16),
+                Convert.ToInt32(hex.Substring(4, 2), 16));
+        }
+        catch { return null; }
+    }
+}

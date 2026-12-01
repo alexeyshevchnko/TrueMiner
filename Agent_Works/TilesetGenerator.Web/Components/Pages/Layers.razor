@@ -1,0 +1,99 @@
+@page "/layers"
+@inject GeneratorSession S
+
+<h3 style="margin:0 0 8px">Слои и маски выбранного кадра</h3>
+
+@if (!S.IsLoaded)
+{
+    <p class="err">Атлас не загружен.</p>
+}
+else
+{
+    <div class="toolbar">
+        <label>Кадр</label>
+        <select @bind="FrameIndex">
+            @foreach (var fr in S.Frames)
+            {
+                <option value="@fr.Index">#@fr.Index.ToString("D3") · @(string.IsNullOrEmpty(fr.Role) ? "без роли" : fr.Role)@(fr.ContentPx + fr.MaskOutlinePx == 0 ? " · пустая" : "")</option>
+            }
+        </select>
+        <span class="hintline">| маски: Content @(S.GetFrame(FrameIndex)?.ContentPx), Outline @(S.GetFrame(FrameIndex)?.MaskOutlinePx), Alpha @(S.GetFrame(FrameIndex)?.AlphaPx) px</span>
+    </div>
+
+    var sf = S.GetFrame(FrameIndex);
+    @if (sf is not null)
+    {
+        <div class="toolbar">
+            <label>Режим масок:</label>
+            <select @bind="MaskMode">
+                <option value="all">Все области</option>
+                <option value="content">Только ContentMask</option>
+                <option value="outline">Только OutlineMask</option>
+                <option value="alpha">Только AlphaMask</option>
+            </select>
+            <span class="hintline">| масштаб</span>
+            <input type="range" min="4" max="16" step="1" @bind="Scale" @bind:event="oninput" />
+            <span class="mono">@Scale×</span>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Оригинал (Terraria)</h3>
+                <img class="preview-big" src="/api/original/@(sf.Index).png" />
+                <p class="hintline">Источник только геометрии: цвета оригинала в генерации не участвуют.</p>
+            </div>
+            <div class="card">
+                <h3>Результат генерации</h3>
+                <img class="preview-big" src="/api/frame/@(sf.Index).png?v=@S.Revision" />
+                <p class="hintline">CONTENT — материал, OUTLINE — защищённый контур, ALPHA — A=0.</p>
+            </div>
+            <div class="card">
+                <h3>Маски: @MaskLabel()</h3>
+                <img class="preview-big" src="/api/mask/@(sf.Index).png?mode=@MaskMode" />
+                <p class="hintline">
+                    <span style="color:#dc3c3c">■</span> Content
+                    <span style="color:#141414">■</span> Outline (2 px из маски)
+                    <span style="color:#dc3cdc">■</span> Alpha
+                </p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+            <h3>Сравнение с увеличением (пиксельная чёткость)</h3>
+            <div class="row">
+                <div>
+                    <p class="hintline">Оригинал</p>
+                    <img class="pixel" width="@(16 * Scale)" height="@(16 * Scale)" src="/api/original/@(sf.Index).png" />
+                </div>
+                <div>
+                    <p class="hintline">Результат</p>
+                    <img class="pixel" width="@(16 * Scale)" height="@(16 * Scale)" src="/api/frame/@(sf.Index).png?v=@S.Revision" />
+                </div>
+                <div>
+                    <p class="hintline">Маски</p>
+                    <img class="pixel" width="@(16 * Scale)" height="@(16 * Scale)" src="/api/mask/@(sf.Index).png?mode=@MaskMode" />
+                </div>
+            </div>
+            <p class="hintline">Толщина Outline (2 px) берётся из исходной маски outline_src.png; эффекты материала на неё не накладываются.</p>
+        </div>
+    }
+}
+
+@code {
+    string MaskMode = "all";
+    int Scale = 8;
+
+    int FrameIndex
+    {
+        get => S.SelectedIndex;
+        set => S.SelectedIndex = value;
+    }
+
+    string MaskLabel() => MaskMode switch
+    {
+        "content" => "только ContentMask",
+        "outline" => "только OutlineMask",
+        "alpha" => "только AlphaMask",
+        _ => "все области",
+    };
+}

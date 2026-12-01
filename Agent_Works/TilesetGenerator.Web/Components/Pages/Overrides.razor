@@ -1,0 +1,180 @@
+@page "/overrides"
+@inject GeneratorSession S
+
+<h3 style="margin:0 0 8px">Индивидуальные настройки кадров (Overrides)</h3>
+<p class="hintline" style="margin-top:0">Переопределения имеют приоритет над общим шаблоном и действуют только на выбранный кадр.</p>
+
+@if (!S.IsLoaded)
+{
+    <p class="err">Атлас не загружен.</p>
+}
+else
+{
+    <div class="two-col">
+        <div class="card">
+            <h3>Редактор кадра</h3>
+            <div class="row">
+                <label>Кадр</label>
+                <select @bind="FrameIndex" @bind:after="LoadCurrent">
+                    @foreach (var fr in S.Frames)
+                    {
+                        <option value="@fr.Index">#@fr.Index.ToString("D3") · @fr.Role</option>
+                    }
+                </select>
+            </div>
+            <div class="row"><label><input type="checkbox" @bind="Enabled" /> Включить переопределение</label></div>
+
+            <div class="row"><label><input type="checkbox" @bind="OutlineOn" /> Outline включён</label></div>
+            <div class="row"><label><input type="checkbox" @bind="DetailsOn" /> Details включён</label></div>
+            <div class="row"><label><input type="checkbox" @bind="LeOn" /> LightEdge включён</label></div>
+
+            <div class="row">
+                <label><input type="checkbox" @bind="UseOutlineColor" /> Свой цвет обводки</label>
+                <input type="color" @bind="OutlineColor" />
+            </div>
+            <div class="row">
+                <label><input type="checkbox" @bind="UseMaterialColor" /> Свой цвет материала</label>
+                <input type="color" @bind="MaterialColor" />
+            </div>
+            <div class="row"><label>Сдвиг seed</label><input type="number" min="0" max="999" @bind="SeedShift" /></div>
+
+            <div class="row" style="margin-top:12px">
+                <button class="btn" @onclick="Save">Сохранить переопределение</button>
+                <button class="btn danger" @onclick="Remove">Удалить</button>
+            </div>
+            <p class="hintline">Активных переопределений: <b>@S.Overrides.Count</b></p>
+        </div>
+
+        <div class="stack">
+            <div class="card">
+                <h3>Предпросмотр (кадр #@S.SelectedIndex)</h3>
+                <div class="row">
+                    <div>
+                        <p class="hintline">Оригинал</p>
+                        <img class="preview-small" src="/api/original/@(S.SelectedIndex).png" />
+                    </div>
+                    <div>
+                        <p class="hintline">Результат</p>
+                        <img class="preview-small" src="/api/frame/@(S.SelectedIndex).png?v=@S.Revision" />
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Список переопределений</h3>
+                @if (S.Overrides.Count == 0)
+                {
+                    <p class="hintline">Нет переопределений — все кадры используют общий шаблон.</p>
+                }
+                else
+                {
+                    <div class="table-scroll">
+                    <table class="grid">
+                        <thead><tr><th>Кадр</th><th>Флаги</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var kv in S.Overrides.OrderBy(k => k.Key))
+                            {
+                                <tr>
+                                    <td class="mono">#@kv.Key.ToString("D3")</td>
+                                    <td class="mono">
+                                        @(kv.Value.OutlineEnabled.HasValue ? $"out={kv.Value.OutlineEnabled} " : "")
+                                        @(kv.Value.DetailsEnabled.HasValue ? $"det={kv.Value.DetailsEnabled} " : "")
+                                        @(kv.Value.LightEdgeEnabled.HasValue ? $"le={kv.Value.LightEdgeEnabled} " : "")
+                                        @(kv.Value.UseOutlineColor ? "outColor " : "")
+                                        @(kv.Value.UseMaterialColor ? "matColor " : "")
+                                        @(kv.Value.SeedShift != 0 ? $"seed+{kv.Value.SeedShift}" : "")
+                                    </td>
+                                    <td><button class="btn ghost" @onclick="() => SelectAndEdit(kv.Key)">Изменить</button></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    bool Enabled, OutlineOn = true, DetailsOn = true, LeOn = true;
+    bool UseOutlineColor, UseMaterialColor;
+    string OutlineColor = "#1C2818", MaterialColor = "#6B8F5A";
+    int SeedShift;
+
+    int FrameIndex
+    {
+        get => S.SelectedIndex;
+        set => S.SelectedIndex = value;
+    }
+
+    protected override void OnInitialized()
+    {
+        if (S.SelectedIndex < 0) S.SelectedIndex = 0;
+        LoadCurrent();
+    }
+
+    void SelectAndEdit(int index)
+    {
+        S.SelectedIndex = index;
+        LoadCurrent();
+    }
+
+    void LoadCurrent()
+    {
+        if (S.Overrides.TryGetValue(S.SelectedIndex, out var o))
+        {
+            Enabled = true;
+            OutlineOn = o.OutlineEnabled ?? true;
+            DetailsOn = o.DetailsEnabled ?? true;
+            LeOn = o.LightEdgeEnabled ?? true;
+            UseOutlineColor = o.UseOutlineColor;
+            UseMaterialColor = o.UseMaterialColor;
+            if (o.UseOutlineColor) OutlineColor = ToHex(o.OutlineColor);
+            if (o.UseMaterialColor) MaterialColor = ToHex(o.MaterialColor);
+            SeedShift = o.SeedShift;
+        }
+        else
+        {
+            Enabled = false;
+            OutlineOn = true;
+            DetailsOn = true;
+            LeOn = true;
+            UseOutlineColor = false;
+            UseMaterialColor = false;
+            SeedShift = 0;
+        }
+    }
+
+    void Save()
+    {
+        if (!Enabled) { S.SetOverride(S.SelectedIndex, null); return; }
+        var ov = new GeneratorCore.FrameOverride
+        {
+            OutlineEnabled = OutlineOn,
+            DetailsEnabled = DetailsOn,
+            LightEdgeEnabled = LeOn,
+            SeedShift = SeedShift,
+        };
+        if (UseOutlineColor) { ov.UseOutlineColor = true; ov.OutlineColor = FromHex(OutlineColor); }
+        if (UseMaterialColor) { ov.UseMaterialColor = true; ov.MaterialColor = FromHex(MaterialColor); }
+        S.SetOverride(S.SelectedIndex, ov);
+    }
+
+    void Remove()
+    {
+        Enabled = false;
+        S.SetOverride(S.SelectedIndex, null);
+    }
+
+    static string ToHex(System.Drawing.Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
+
+    static System.Drawing.Color FromHex(string hex)
+    {
+        hex = hex.TrimStart('#');
+        if (hex.Length != 6) return System.Drawing.Color.Magenta;
+        return System.Drawing.Color.FromArgb(255,
+            Convert.ToInt32(hex.Substring(0, 2), 16),
+            Convert.ToInt32(hex.Substring(2, 2), 16),
+            Convert.ToInt32(hex.Substring(4, 2), 16));
+    }
+}

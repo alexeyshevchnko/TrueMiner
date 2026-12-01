@@ -1,0 +1,160 @@
+@page "/export"
+@inject GeneratorSession S
+@inject NavigationManager Nav
+
+<h3 style="margin:0 0 8px">Предпросмотр, проверка и экспорт</h3>
+
+@if (!S.IsLoaded)
+{
+    <p class="err">Атлас не загружен.</p>
+}
+else
+{
+    <div class="two-col">
+        <div class="card">
+            <h3>Сгенерированный атлас (@S.AtlasWidth×@S.AtlasHeight, шаг 18)</h3>
+            <img class="pixel" style="width:100%;background:#14161a;border:1px solid #3a3e45" src="/api/atlas.png?v=@S.Revision" />
+        </div>
+        <div class="card">
+            <h3>Оригинал (источник геометрии)</h3>
+            <img class="pixel" style="width:100%;background:#14161a;border:1px solid #3a3e45" src="/api/original/atlas.png" />
+        </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+        <h3>Эталонные пресеты: сравнение с Tiles_0 / Tiles_1</h3>
+        <div class="row">
+            <button class="btn" @onclick="CompareDirt">Сравнить Dirt (Tiles_0)</button>
+            <button class="btn" @onclick="CompareStone">Сравнить Stone (Tiles_1)</button>
+            <span class="hintline">Сравнение идёт через общий конвейер генерации, без копирования оригиналов.</span>
+        </div>
+        @if (CmpMessage is not null)
+        {
+            <pre class="mono" style="white-space:pre-wrap;margin:8px 0 0">@CmpMessage</pre>
+        }
+        @if (CmpDiffUrl is not null)
+        {
+            <div class="row" style="margin-top:8px">
+                <a class="btn ghost" href="@CmpDiffUrl" target="_blank">Открыть карту отличий</a>
+                <img class="pixel" style="max-height:260px;background:#14161a;border:1px solid #3a3e45" src="@CmpDiffUrl" />
+            </div>
+        }
+    </div>
+
+    <div class="card" style="margin-top:14px">
+        <h3>Автотесты M1.1 (защита Outline, альфа, детерминизм)</h3>
+        <div class="row">
+            <button class="btn" @onclick="RunSelfTests">Запустить автотесты</button>
+            <button class="btn ghost" @onclick="RunValidate">Проверка текущего пресета</button>
+        </div>
+        @if (TestsText is not null)
+        {
+            <pre class="mono" style="white-space:pre-wrap;margin:8px 0 0">@TestsText</pre>
+        }
+    </div>
+
+    <div class="card" style="margin-top:14px">
+        <h3>Экспорт</h3>
+        <div class="row">
+            <a class="btn" style="text-decoration:none" href="/api/atlas.png?download=true&v=@S.Revision">Скачать текущий атлас (PNG)</a>
+            <button class="btn ghost" @onclick="SaveToFolder">Сохранить в M1.1</button>
+            <button class="btn ghost" @onclick="ExportPresets">Экспортировать 5 пресетов</button>
+        </div>
+        @if (StatusText is not null)
+        {
+            <pre class="mono" style="white-space:pre-wrap;margin:8px 0 0">@StatusText</pre>
+        }
+    </div>
+
+    <div class="card" style="margin-top:14px">
+        <h3>Сравнение кадра (увеличение 8×)</h3>
+        <div class="row">
+            <div><p class="hintline">Оригинал</p><img class="pixel" width="128" height="128" src="/api/original/@(S.SelectedIndex).png" /></div>
+            <div><p class="hintline">Результат</p><img class="pixel" width="128" height="128" src="/api/frame/@(S.SelectedIndex).png?v=@S.Revision" /></div>
+            <div><p class="hintline">Маски</p><img class="pixel" width="128" height="128" src="/api/mask/@(S.SelectedIndex).png?mode=all" /></div>
+        </div>
+    </div>
+}
+
+@code {
+    string? StatusText;
+    string? CmpMessage;
+    string? CmpDiffUrl;
+    string? TestsText;
+    HttpClient? _http;
+
+    HttpClient Http => _http ??= new HttpClient { BaseAddress = new Uri(Nav.BaseUri) };
+
+    async Task CompareDirt() => await Compare(3);
+    async Task CompareStone() => await Compare(4);
+
+    async Task Compare(int presetIndex)
+    {
+        try
+        {
+            var resp = await Http.PostAsync($"/api/compare/{presetIndex}", null);
+            var json = await resp.Content.ReadAsStringAsync();
+            if (!resp.IsSuccessStatusCode) { CmpMessage = "Ошибка: " + json; CmpDiffUrl = null; return; }
+            using var doc = System.Text.Json.JsonDocument.Parse(json);
+            var r = doc.RootElement;
+            CmpMessage =
+                $"пресет: {(presetIndex == 3 ? "Terraria Original Dirt" : "Terraria Original Stone")}\n" +
+                $"всего пикселей: {r.GetProperty("totalPx")}\n" +
+                $"совпало: {r.GetProperty("matchedPx")}  ({r.GetProperty("matchPct")}%)\n" +
+                $"отличий: {r.GetProperty("diffPx")}\n" +
+                $"SHA-256 оригинала: {r.GetProperty("originalSha256")}\n" +
+                $"SHA-256 результата: {r.GetProperty("generatedSha256")}";
+            CmpDiffUrl = r.TryGetProperty("diffUrl", out var du) ? du.GetString() : null;
+        }
+        catch (Exception ex) { CmpMessage = ex.Message; CmpDiffUrl = null; }
+    }
+
+    async Task RunSelfTests()
+    {
+        try
+        {
+            var resp = await Http.PostAsync("/api/selftests", null);
+            var json = await resp.Content.ReadAsStringAsync();
+            using var doc = System.Text.Json.JsonDocument.Parse(json);
+            var sb = new System.Text.StringBuilder();
+            foreach (var t in doc.RootElement.EnumerateArray())
+            {
+                bool ok = t.GetProperty("ok").GetBoolean();
+                sb.AppendLine($"[{(ok ? "OK" : "FAIL")}] {t.GetProperty("name").GetString()}");
+                sb.AppendLine($"      {t.GetProperty("details").GetString()}");
+            }
+            TestsText = sb.ToString();
+        }
+        catch (Exception ex) { TestsText = ex.Message; }
+    }
+
+    async Task RunValidate()
+    {
+        try
+        {
+            var resp = await Http.PostAsync("/api/selftest", null);
+            TestsText = await resp.Content.ReadAsStringAsync();
+        }
+        catch (Exception ex) { TestsText = ex.Message; }
+    }
+
+    async Task SaveToFolder()
+    {
+        try
+        {
+            var resp = await Http.PostAsync("/api/export", null);
+            StatusText = await resp.Content.ReadAsStringAsync();
+        }
+        catch (Exception ex) { StatusText = ex.Message; }
+    }
+
+    async Task ExportPresets()
+    {
+        try
+        {
+            var resp = await Http.PostAsync("/api/export/presets", null);
+            StatusText = await resp.Content.ReadAsStringAsync();
+        }
+        catch (Exception ex) { StatusText = ex.Message; }
+    }
+}

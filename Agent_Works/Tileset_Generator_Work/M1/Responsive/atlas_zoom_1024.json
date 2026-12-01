@@ -1,0 +1,19 @@
+{
+  "width": 1024,
+  "before": {
+    "clientW": 987,
+    "scrollW": 1168,
+    "canvasW": 1148,
+    "imgRendering": "pixelated",
+    "pageOverflowX": 0
+  },
+  "afterZoom8": {
+    "clientW": 987,
+    "scrollW": 2316,
+    "scrollLeftAfter": 400,
+    "canvasW": 2296,
+    "expectedCanvasW": 2296,
+    "imgRendering": "pixelated",
+    "pageOverflowX": 0
+  }
+}

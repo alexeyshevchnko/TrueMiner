@@ -1,0 +1,227 @@
+{
+  "1024": {
+    "atlas": {
+      "iw": 1024,
+      "docScrollW": 1024,
+      "bodyScrollW": 1024,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": {
+        "clientW": 987,
+        "scrollW": 1168,
+        "overflowX": 181
+      },
+      "frameListCount": 183,
+      "buttons": 185
+    },
+    "layers": {
+      "iw": 1024,
+      "docScrollW": 1024,
+      "bodyScrollW": 1024,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 2
+    },
+    "material": {
+      "iw": 1024,
+      "docScrollW": 1024,
+      "bodyScrollW": 1024,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 3
+    },
+    "overrides": {
+      "iw": 1024,
+      "docScrollW": 1024,
+      "bodyScrollW": 1024,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 4
+    },
+    "export": {
+      "iw": 1024,
+      "docScrollW": 1024,
+      "bodyScrollW": 1024,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 5
+    }
+  },
+  "1280": {
+    "atlas": {
+      "iw": 1280,
+      "docScrollW": 1280,
+      "bodyScrollW": 1280,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": {
+        "clientW": 932,
+        "scrollW": 1168,
+        "overflowX": 236
+      },
+      "frameListCount": 183,
+      "buttons": 185
+    },
+    "layers": {
+      "iw": 1280,
+      "docScrollW": 1280,
+      "bodyScrollW": 1280,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 2
+    },
+    "material": {
+      "iw": 1280,
+      "docScrollW": 1280,
+      "bodyScrollW": 1280,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 3
+    },
+    "overrides": {
+      "iw": 1280,
+      "docScrollW": 1280,
+      "bodyScrollW": 1280,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 4
+    },
+    "export": {
+      "iw": 1280,
+      "docScrollW": 1280,
+      "bodyScrollW": 1280,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 5
+    }
+  },
+  "1366": {
+    "atlas": {
+      "iw": 1366,
+      "docScrollW": 1366,
+      "bodyScrollW": 1366,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": {
+        "clientW": 1018,
+        "scrollW": 1168,
+        "overflowX": 150
+      },
+      "frameListCount": 183,
+      "buttons": 185
+    },
+    "layers": {
+      "iw": 1366,
+      "docScrollW": 1366,
+      "bodyScrollW": 1366,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 2
+    },
+    "material": {
+      "iw": 1366,
+      "docScrollW": 1366,
+      "bodyScrollW": 1366,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 3
+    },
+    "overrides": {
+      "iw": 1366,
+      "docScrollW": 1366,
+      "bodyScrollW": 1366,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 4
+    },
+    "export": {
+      "iw": 1366,
+      "docScrollW": 1366,
+      "bodyScrollW": 1366,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 5
+    }
+  },
+  "1920": {
+    "atlas": {
+      "iw": 1920,
+      "docScrollW": 1920,
+      "bodyScrollW": 1920,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": {
+        "clientW": 1572,
+        "scrollW": 1572,
+        "overflowX": 0
+      },
+      "frameListCount": 183,
+      "buttons": 185
+    },
+    "layers": {
+      "iw": 1920,
+      "docScrollW": 1920,
+      "bodyScrollW": 1920,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 2
+    },
+    "material": {
+      "iw": 1920,
+      "docScrollW": 1920,
+      "bodyScrollW": 1920,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 3
+    },
+    "overrides": {
+      "iw": 1920,
+      "docScrollW": 1920,
+      "bodyScrollW": 1920,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 4
+    },
+    "export": {
+      "iw": 1920,
+      "docScrollW": 1920,
+      "bodyScrollW": 1920,
+      "pageOverflowX": 0,
+      "offenders": [],
+      "atlasViewport": null,
+      "frameListCount": 0,
+      "buttons": 5
+    }
+  },
+  "atlasZoom8LocalScroll": {}
+}

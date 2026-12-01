@@ -1,0 +1,18 @@
+{
+  "name": "4. Terraria Original Dirt (\u044D\u0442\u0430\u043B\u043E\u043D Tiles_0)",
+  "style": "Palette",
+  "palette": [
+    "#1E130C",
+    "#49393F",
+    "#725138",
+    "#976B4B",
+    "#A97D5D",
+    "#AC7A66",
+    "#BF8F6F"
+  ],
+  "outlineColor": "#1E130C",
+  "textureScale": 4,
+  "intensity": 50,
+  "seed": 19,
+  "bestMatchPct": 59.2798
+}

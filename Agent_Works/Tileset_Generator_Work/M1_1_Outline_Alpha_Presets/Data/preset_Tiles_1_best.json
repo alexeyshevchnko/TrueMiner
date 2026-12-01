@@ -1,0 +1,20 @@
+{
+  "name": "5. Terraria Original Stone (\u044D\u0442\u0430\u043B\u043E\u043D Tiles_1)",
+  "style": "Palette",
+  "palette": [
+    "#1E130C",
+    "#171717",
+    "#404040",
+    "#725138",
+    "#636363",
+    "#976B4B",
+    "#808080",
+    "#A5A5A5",
+    "#CBCBCB"
+  ],
+  "outlineColor": "#171717",
+  "textureScale": 1,
+  "intensity": 50,
+  "seed": 40,
+  "bestMatchPct": 51.5651
+}

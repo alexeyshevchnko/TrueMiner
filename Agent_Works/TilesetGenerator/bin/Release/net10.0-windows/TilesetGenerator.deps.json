@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "TilesetGenerator/1.0.0": {
+        "dependencies": {
+          "TilesetGenerator.Core": "1.0.0"
+        },
+        "runtime": {
+          "TilesetGenerator.dll": {}
+        }
+      },
+      "TilesetGenerator.Core/1.0.0": {
+        "runtime": {
+          "TilesetGenerator.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "TilesetGenerator/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "TilesetGenerator.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

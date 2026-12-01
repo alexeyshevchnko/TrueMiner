@@ -1,0 +1,47 @@
+{
+  "frames": 183,
+  "silhouettePx": 44192,
+  "layersPx": 44192,
+  "presets": [
+    {
+      "preset": "1. Smooth Ground (\u0433\u043B\u0430\u0434\u043A\u0430\u044F \u0441\u0442\u0438\u043B\u0438\u0437\u043E\u0432\u0430\u043D\u043D\u0430\u044F)",
+      "style": "Smooth",
+      "seed": 11,
+      "file": "Atlas_11_Smooth.png",
+      "size": "287x269",
+      "geometryMismatch": 0,
+      "semiTransparentOpaquePx": 0,
+      "originalTerrariaColorHits": 0,
+      "opaquePx": 44192,
+      "distinctColors": 261,
+      "exportReloadMismatch": 0
+    },
+    {
+      "preset": "2. Rocky Ground (\u0440\u0435\u0430\u043B\u0438\u0441\u0442\u0438\u0447\u043D\u0430\u044F \u043A\u0430\u043C\u0435\u043D\u0438\u0441\u0442\u0430\u044F)",
+      "style": "Rocky",
+      "seed": 27,
+      "file": "Atlas_27_Rocky.png",
+      "size": "287x269",
+      "geometryMismatch": 0,
+      "semiTransparentOpaquePx": 0,
+      "originalTerrariaColorHits": 0,
+      "opaquePx": 44192,
+      "distinctColors": 228,
+      "exportReloadMismatch": 0
+    },
+    {
+      "preset": "3. Fantasy Ground (\u0444\u0430\u043D\u0442\u0430\u0437\u0438\u0439\u043D\u0430\u044F \u0441 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F\u043C\u0438)",
+      "style": "Fantasy",
+      "seed": 42,
+      "file": "Atlas_42_Fantasy.png",
+      "size": "287x269",
+      "geometryMismatch": 0,
+      "semiTransparentOpaquePx": 0,
+      "originalTerrariaColorHits": 0,
+      "opaquePx": 44192,
+      "distinctColors": 140,
+      "exportReloadMismatch": 0
+    }
+  ],
+  "overrideChangedFrames": 1
+}

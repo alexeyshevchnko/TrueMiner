@@ -1,0 +1,35 @@
+M1 self-check — CLI export
+frames=183
+silhouettePx=44192  layersPx(Outline+Material+Details+LightEdge)=44192  delta=0
+
+[1. Smooth Ground (гладкая стилизованная)]
+  file=D:\projects\TrueMiner\Agent_Works\Tileset_Generator_Work\M1\Atlas_11_Smooth.png
+  size=287x269 stride=18 frame=16
+  geometryMismatch=0
+  semiTransparentOpaquePx=0
+  originalTerrariaColorHits=0 of 44192 opaque px
+  distinctColors=261
+  exportReloadMismatch=0
+
+[2. Rocky Ground (реалистичная каменистая)]
+  file=D:\projects\TrueMiner\Agent_Works\Tileset_Generator_Work\M1\Atlas_27_Rocky.png
+  size=287x269 stride=18 frame=16
+  geometryMismatch=0
+  semiTransparentOpaquePx=0
+  originalTerrariaColorHits=0 of 44192 opaque px
+  distinctColors=228
+  exportReloadMismatch=0
+
+[3. Fantasy Ground (фантазийная с включениями)]
+  file=D:\projects\TrueMiner\Agent_Works\Tileset_Generator_Work\M1\Atlas_42_Fantasy.png
+  size=287x269 stride=18 frame=16
+  geometryMismatch=0
+  semiTransparentOpaquePx=0
+  originalTerrariaColorHits=0 of 44192 opaque px
+  distinctColors=140
+  exportReloadMismatch=0
+
+Override test: changed frames = 1 (expected 1)
+Override atlas: D:\projects\TrueMiner\Agent_Works\Tileset_Generator_Work\M1\Atlas_override_demo.png
+Toggle layers: noOutline geometryMismatch=0, noDetails geometryMismatch=0
+Comparison sheet: D:\projects\TrueMiner\Agent_Works\Tileset_Generator_Work\M1\Variants_Comparison.png

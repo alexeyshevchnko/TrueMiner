@@ -1,0 +1,344 @@
+/* ============================================================================
+   Единая адаптивная система раскладки.
+   Принципы:
+   - корень и app-shell не создают горизонтальной прокрутки страницы;
+   - все grid-колонки через minmax(0, 1fr) и min-width: 0;
+   - панели перестраиваются в вертикальную компоновку на узких экранах;
+   - локальная прокрутка — только внутри конкретных областей (атлас, таблицы);
+   - изображения не выходят за контейнер (max-width: 100%);
+   - пиксельная графика — image-rendering: pixelated.
+   ========================================================================== */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #1b1d21;
+    color: #e6e6e6;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    font-size: 14px;
+    overflow: hidden; /* страница не скроллится целиком; прокрутка внутри областей */
+}
+
+* { box-sizing: border-box; }
+
+img { max-width: 100%; }
+button, input, select { font: inherit; }
+
+/* ---------- каркас ---------- */
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    padding: 8px 14px;
+    background: #26292e;
+    border-bottom: 1px solid #3a3e45;
+    flex: 0 0 auto;
+    min-width: 0;
+}
+.brand { font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
+.brand .m1 { color: #ffd23f; font-size: 11px; vertical-align: super; }
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+.tabs a {
+    color: #c9ced6;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+.tabs a:hover { background: #31353c; }
+.tabs a.active { background: #3b4a63; color: #fff; border-color: #58708f; }
+.hint { margin-left: auto; color: #8b93a1; font-size: 12px; white-space: nowrap; }
+
+/* Основная область: вертикальный скролл, без горизонтального */
+.app-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    padding: 12px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.app-body > * { max-width: 100%; min-width: 0; }
+
+/* ---------- Атлас: две панели ---------- */
+.split {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 12px;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+.frame-list {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: #23262b;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.frame-list .filter {
+    margin: 8px;
+    padding: 6px 8px;
+    background: #1b1d21;
+    border: 1px solid #3a3e45;
+    color: #e6e6e6;
+    border-radius: 6px;
+    min-width: 0;
+}
+.frames { overflow: auto; flex: 1 1 auto; min-height: 0; padding: 0 8px 8px; }
+
+.frame-item {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    color: #d5d9df;
+    border: 1px solid transparent;
+    padding: 5px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: left;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+}
+.frame-item:hover { background: #2c3037; }
+.frame-item.sel { background: #3b4a63; border-color: #58708f; color: #fff; }
+.frame-item .idx { color: #9ecbff; flex: 0 0 auto; }
+.frame-item .role {
+    color: #b9c2cf;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.frame-item .coords { color: #7d8590; font-size: 11px; flex: 0 0 auto; }
+
+.atlas-pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 0;
+    padding: 6px 8px;
+    background: #23262b;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+.toolbar > * { min-width: 0; }
+.toolbar input[type=range] { width: 160px; max-width: 40vw; }
+
+/* Локальная прокрутка атласа — не влияет на страницу */
+.atlas-viewport {
+    flex: 1 1 auto;
+    min-height: 220px;
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: #15171a;
+    border: 1px solid #33373e;
+    border-radius: 8px;
+    padding: 10px;
+}
+.atlas-canvas {
+    position: relative;
+    margin: 0 auto;
+    background: #101114;
+    flex: 0 0 auto;
+}
+.atlas-canvas img {
+    display: block;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+.sel-rect {
+    position: absolute;
+    border: 2px solid #ffd23f;
+    pointer-events: none;
+    box-shadow: 0 0 0 1px #000;
+}
+.atlas-info { color: #9aa3af; font-size: 12px; padding: 6px 2px; min-width: 0; word-break: break-word; }
+
+.pixel { image-rendering: crisp-edges; image-rendering: pixelated; }
+
+/* ---------- карточки ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 14px;
+    min-width: 0;
+}
+.card {
+    background: #23262b;
+    border: 1px solid #33373e;
+    border-radius: 10px;
+    padding: 12px;
+    min-width: 0;
+    max-width: 100%;
+}
+.card h3 { margin: 0 0 10px; font-size: 14px; color: #cfe3ff; }
+.card img { max-width: 100%; }
+
+.preview-big {
+    display: block;
+    margin: 0 auto;
+    width: min(160px, 100%);
+    height: auto;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+    background: #14161a;
+    border: 1px solid #3a3e45;
+}
+.preview-small {
+    display: block;
+    width: min(96px, 100%);
+    height: auto;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+    background: #14161a;
+    border: 1px solid #3a3e45;
+}
+
+/* ---------- строки форм ---------- */
+.row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 6px 0;
+    min-width: 0;
+}
+.row > * { min-width: 0; }
+.row label { color: #b9c2cf; }
+
+input[type=number], input[type=text], select {
+    background: #1b1d21;
+    border: 1px solid #3a3e45;
+    color: #e6e6e6;
+    border-radius: 6px;
+    padding: 5px 8px;
+    max-width: 100%;
+}
+input[type=color] { width: 40px; height: 26px; background: transparent; border: 1px solid #3a3e45; border-radius: 5px; padding: 0; flex: 0 0 auto; }
+input[type=range] { max-width: 100%; }
+
+/* кнопки */
+button.btn, a.btn {
+    background: #3b4a63;
+    color: #fff;
+    border: 1px solid #58708f;
+    border-radius: 6px;
+    padding: 7px 14px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    white-space: nowrap;
+}
+button.btn:hover, a.btn:hover { background: #46618a; }
+button.btn.ghost, a.btn.ghost { background: transparent; color: #c9ced6; border-color: #4a4f57; }
+button.btn.danger { background: #6a2f2f; border-color: #8f4a4a; }
+
+.ok { color: #7ddc7d; }
+.err { color: #ff8080; }
+.mono { font-family: Consolas, monospace; }
+.hintline { color: #8b93a1; font-size: 12px; }
+.scroll-y { overflow: auto; min-height: 0; }
+
+/* ---------- двухколоночные раскладки ---------- */
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    min-width: 0;
+}
+.stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+
+/* ---------- таблицы ---------- */
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+table.grid { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.grid th, table.grid td { border-bottom: 1px solid #33373e; padding: 5px 8px; text-align: left; white-space: nowrap; }
+table.grid th { color: #9ecbff; font-weight: 600; }
+
+/* ============================================================================
+   Адаптивные уровни
+   ========================================================================== */
+
+/* ≤1200: список кадров уже, двухколоночные — одна колонка */
+@media (max-width: 1200px) {
+    .split { grid-template-columns: 240px minmax(0, 1fr); }
+    .two-col { grid-template-columns: minmax(0, 1fr); }
+    .hint { display: none; }
+}
+
+/* ≤1024: панели перестраиваются вертикально */
+@media (max-width: 1024px) {
+    .app-body { padding: 10px; }
+    .split {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 240px minmax(320px, 1fr);
+        height: auto;
+    }
+    .frame-list { max-height: 240px; }
+    .atlas-viewport { min-height: 320px; }
+    .toolbar input[type=range] { width: 130px; }
+    .card { padding: 10px; }
+}
+
+/* ≤860: шапка в две строки, табы с локальным скроллом */
+@media (max-width: 860px) {
+    .app-header { gap: 6px 8px; }
+    .tabs {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        overscroll-behavior-x: contain;
+        padding-bottom: 2px;
+    }
+    .tabs a { padding: 6px 10px; }
+    .cards { grid-template-columns: minmax(0, 1fr); }
+    .preview-big { width: min(140px, 100%); }
+}
+
+/* ≤640: компактные формы */
+@media (max-width: 640px) {
+    .row { align-items: stretch; }
+    .row label { flex: 1 1 100%; }
+    button.btn, a.btn { white-space: normal; }
+    .split { grid-template-rows: 200px minmax(280px, 1fr); }
+}

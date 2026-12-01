@@ -1,0 +1,23 @@
+@inherits LayoutComponentBase
+
+<div class="app-shell">
+    <header class="app-header">
+        <span class="brand">Tileset Generator <span class="m1">M1</span></span>
+        <nav class="tabs">
+            <NavLink href="/atlas" Match="NavLinkMatch.Prefix">Атлас</NavLink>
+            <NavLink href="/layers" Match="NavLinkMatch.Prefix">Слои кадра</NavLink>
+            <NavLink href="/material" Match="NavLinkMatch.Prefix">Материал</NavLink>
+            <NavLink href="/overrides" Match="NavLinkMatch.Prefix">Overrides</NavLink>
+            <NavLink href="/export" Match="NavLinkMatch.Prefix">Экспорт и проверка</NavLink>
+        </nav>
+        <span class="hint">локальный сервер 127.0.0.1:5080</span>
+    </header>
+    <main class="app-body">
+        @Body
+    </main>
+</div>
+
+<div id="blazor-error-ui">
+    Ошибка выполнения. <a href="." class="reload">Перезагрузить</a>
+    <span class="dismiss">✕</span>
+</div>

@@ -1,0 +1,49 @@
+{
+  "file": "D:\\projects\\TrueMiner\\Assets\\Resources\\TerrariaTiles_Sprites\\original\\Tiles_1.png",
+  "name": "Tiles_1",
+  "width": 288,
+  "height": 270,
+  "pixelFormat": "Format32bppArgb",
+  "transparentPx": 33656,
+  "semiTransparentPx": 0,
+  "opaquePx": 44104,
+  "distinctVisibleColors": 9,
+  "topColors": [
+    {
+      "rgb": "#404040",
+      "count": 12140
+    },
+    {
+      "rgb": "#808080",
+      "count": 7952
+    },
+    {
+      "rgb": "#171717",
+      "count": 5388
+    },
+    {
+      "rgb": "#725138",
+      "count": 4380
+    },
+    {
+      "rgb": "#A5A5A5",
+      "count": 3960
+    },
+    {
+      "rgb": "#636363",
+      "count": 3840
+    },
+    {
+      "rgb": "#CBCBCB",
+      "count": 3396
+    },
+    {
+      "rgb": "#976B4B",
+      "count": 2580
+    },
+    {
+      "rgb": "#1E130C",
+      "count": 468
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "file": "D:\\projects\\TrueMiner\\Assets\\Resources\\TerrariaTiles_Sprites\\outline_transfer\\outline_src.png",
+  "width": 288,
+  "height": 270,
+  "pixelFormat": "Format24bppRgb",
+  "distinctColors": 9,
+  "alphaValues": {
+    "255": 77760
+  },
+  "labels": {
+    "content": [
+      {
+        "argb": "#FFFF0000",
+        "count": 38285
+      },
+      {
+        "argb": "#FFF60706",
+        "count": 1
+      }
+    ],
+    "alpha": [
+      {
+        "argb": "#FFF777F9",
+        "count": 33622
+      },
+      {
+        "argb": "#FFFF77F9",
+        "count": 48
+      },
+      {
+        "argb": "#FFF877F9",
+        "count": 2
+      },
+      {
+        "argb": "#FFF575F6",
+        "count": 1
+      },
+      {
+        "argb": "#FFF777F8",
+        "count": 1
+      }
+    ],
+    "outline": [
+      {
+        "argb": "#FF000000",
+        "count": 5798
+      }
+    ]
+  },
+  "counts": {
+    "content": 38286,
+    "alpha": 33674,
+    "outline": 5798,
+    "unknown": 2,
+    "total": 77760
+  },
+  "unknownColors": [
+    {
+      "argb": "#FFBF756D",
+      "count": 2
+    }
+  ],
+  "grid": {
+    "widthSlash18": 16,
+    "heightSlash18": 15,
+    "emptyColumns": 0,
+    "emptyRows": 0
+  },
+  "outlineDistanceToContent": {
+    "1": 3360,
+    "2": 2395,
+    "3": 31,
+    "4": 12
+  }
+}

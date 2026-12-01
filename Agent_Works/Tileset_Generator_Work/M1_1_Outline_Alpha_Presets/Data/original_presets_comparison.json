@@ -1,0 +1,80 @@
+[
+  {
+    "target": "Tiles_0",
+    "original": "D:\\projects\\TrueMiner\\Assets\\Resources\\TerrariaTiles_Sprites\\original\\Tiles_0.png",
+    "generated": "D:\\projects\\TrueMiner\\Agent_Works\\Tileset_Generator_Work\\M1_1_Outline_Alpha_Presets\\Compare\\Tiles_0_generated.png",
+    "diff": "D:\\projects\\TrueMiner\\Agent_Works\\Tileset_Generator_Work\\M1_1_Outline_Alpha_Presets\\Compare\\Tiles_0_diff.png",
+    "width": 288,
+    "height": 270,
+    "totalPx": 77760,
+    "matchedPx": 46096,
+    "diffPx": 31664,
+    "matchPct": 59.2798,
+    "originalSha256": "73b5dcacf4e1621ca61ce6a46c86d50dce2818c48366fde898d498b9437c11a2",
+    "generatedSha256": "57e23290891c2323ae3bb8de3594fdac0c30f1cb1437a611207e17b6b29e1caa",
+    "best": {
+      "seed": 19,
+      "scale": 4,
+      "intensity": 50,
+      "pct": 59.2798
+    },
+    "preset": {
+      "name": "4. Terraria Original Dirt (\u044D\u0442\u0430\u043B\u043E\u043D Tiles_0)",
+      "style": "Palette",
+      "palette": [
+        "#1E130C",
+        "#49393F",
+        "#725138",
+        "#976B4B",
+        "#A97D5D",
+        "#AC7A66",
+        "#BF8F6F"
+      ],
+      "outlineColor": "#1E130C",
+      "textureScale": 4,
+      "intensity": 50,
+      "seed": 19,
+      "bestMatchPct": 59.2798
+    }
+  },
+  {
+    "target": "Tiles_1",
+    "original": "D:\\projects\\TrueMiner\\Assets\\Resources\\TerrariaTiles_Sprites\\original\\Tiles_1.png",
+    "generated": "D:\\projects\\TrueMiner\\Agent_Works\\Tileset_Generator_Work\\M1_1_Outline_Alpha_Presets\\Compare\\Tiles_1_generated.png",
+    "diff": "D:\\projects\\TrueMiner\\Agent_Works\\Tileset_Generator_Work\\M1_1_Outline_Alpha_Presets\\Compare\\Tiles_1_diff.png",
+    "width": 288,
+    "height": 270,
+    "totalPx": 77760,
+    "matchedPx": 40097,
+    "diffPx": 37663,
+    "matchPct": 51.5651,
+    "originalSha256": "8c6cd50a8b9d70f08d0aa08cfbd862c714b2874cb5c60a7caa9ddea4d55307d9",
+    "generatedSha256": "1e1e8fa4202e6c17329f98005087c9a4dfb76db67181cdfb62b5541804c7ab0e",
+    "best": {
+      "seed": 40,
+      "scale": 1,
+      "intensity": 50,
+      "pct": 51.5651
+    },
+    "preset": {
+      "name": "5. Terraria Original Stone (\u044D\u0442\u0430\u043B\u043E\u043D Tiles_1)",
+      "style": "Palette",
+      "palette": [
+        "#1E130C",
+        "#171717",
+        "#404040",
+        "#725138",
+        "#636363",
+        "#976B4B",
+        "#808080",
+        "#A5A5A5",
+        "#CBCBCB"
+      ],
+      "outlineColor": "#171717",
+      "textureScale": 1,
+      "intensity": 50,
+      "seed": 40,
+      "bestMatchPct": 51.5651
+    }
+  }
+]

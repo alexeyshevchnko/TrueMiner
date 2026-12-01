@@ -1,0 +1,91 @@
+@page "/atlas"
+@inject GeneratorSession S
+
+<h3 style="margin:0 0 8px">Атлас и кадры</h3>
+
+@if (!S.IsLoaded)
+{
+    <p class="err">Атлас не загружен: data/Tiles_0.png и data/outline_src.png не найдены.</p>
+}
+else
+{
+    <div class="split">
+        <aside class="frame-list">
+            <input class="filter" placeholder="фильтр: номер или роль" @bind="Filter" @bind:event="oninput" />
+            <div class="frames">
+                @foreach (var fr in Filtered())
+                {
+                    <button class="frame-item @(fr.Index == S.SelectedIndex ? "sel" : "")" @onclick="() => Select(fr.Index)">
+                        <span class="idx">#@fr.Index.ToString("D3")</span>
+                        <span class="role">@(string.IsNullOrEmpty(fr.Role) ? "без роли" : fr.Role)@(fr.ContentPx + fr.MaskOutlinePx == 0 ? " · пустая" : "")</span>
+                        <span class="coords">@fr.FrameX,@fr.FrameY</span>
+                    </button>
+                }
+            </div>
+        </aside>
+
+        <section class="atlas-pane">
+            <div class="toolbar">
+                <label>Масштаб</label>
+                <input type="range" min="1" max="8" step="1" @bind="Zoom" @bind:event="oninput" />
+                <span class="mono">@Zoom x</span>
+                <span class="hintline">| клик по кадру выбирает его; прокрутка — полосами прокрутки</span>
+            </div>
+            <div class="atlas-viewport">
+                <div class="atlas-canvas" style="width:@(S.AtlasWidth * Zoom)px;height:@(S.AtlasHeight * Zoom)px;">
+                    <img class="pixel" src="/api/atlas.png?v=@S.Revision" style="width:100%;height:100%" @onclick="OnAtlasClick" />
+                    @if (Selected() is not null)
+                    {
+                        <div class="sel-rect" style="left:@(Selected()!.FrameX * Zoom)px;top:@(Selected()!.FrameY * Zoom)px;width:@(GeneratorCore.FrameSize * Zoom)px;height:@(GeneratorCore.FrameSize * Zoom)px;"></div>
+                    }
+                </div>
+            </div>
+            @if (Selected() is not null)
+            {
+                var sf = Selected()!;
+                <div class="atlas-info">
+                    Выбран кадр <b>#@sf.Index</b> · frameX=@sf.FrameX, frameY=@sf.FrameY · роль: <b>@(string.IsNullOrEmpty(sf.Role) ? "без роли" : sf.Role)</b> ·
+                    маски: content=@sf.ContentPx outline=@sf.MaskOutlinePx alpha=@sf.AlphaPx
+                </div>
+                <div class="toolbar" style="margin-top:8px">
+                    <span class="hintline">Оригинал</span>
+                    <img class="preview-small" src="/api/original/@(sf.Index).png" />
+                    <span class="hintline">Результат</span>
+                    <img class="preview-small" src="/api/frame/@(sf.Index).png?v=@S.Revision" />
+                    <span class="hintline">Маски</span>
+                    <img class="preview-small" src="/api/mask/@(sf.Index).png?mode=all" />
+                    <a class="btn" style="text-decoration:none" href="/layers">Редактор слоёв</a>
+                </div>
+            }
+        </section>
+    </div>
+}
+
+@code {
+    string Filter = "";
+    int Zoom = 4;
+
+    IEnumerable<GeneratorCore.FrameLayers> Filtered()
+    {
+        if (string.IsNullOrWhiteSpace(Filter)) return S.Frames;
+        var q = Filter.Trim().TrimStart('#');
+        bool numeric = int.TryParse(q, out var n);
+        return S.Frames.Where(fr =>
+            (numeric && fr.Index == n) ||
+            fr.Role.Contains(q, StringComparison.OrdinalIgnoreCase));
+    }
+
+    GeneratorCore.FrameLayers? Selected() => S.GetFrame(S.SelectedIndex);
+
+    void Select(int index) => S.SelectedIndex = index;
+
+    void OnAtlasClick(Microsoft.AspNetCore.Components.Web.MouseEventArgs e)
+    {
+        int ax = (int)Math.Floor(e.OffsetX / Zoom);
+        int ay = (int)Math.Floor(e.OffsetY / Zoom);
+        int col = ax / GeneratorCore.Stride;
+        int row = ay / GeneratorCore.Stride;
+        var fr = S.Frames.FirstOrDefault(x => x.Col == col && x.Row == row);
+        if (fr != null) S.SelectedIndex = fr.Index;
+    }
+}

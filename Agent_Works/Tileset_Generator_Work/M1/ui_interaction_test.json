@@ -1,0 +1,28 @@
+{
+  "blazorLoaded": "object",
+  "frameButtons": 183,
+  "querySelectorRetry": 183,
+  "atlasImg": "http://127.0.0.1:5080/api/atlas.png?v=1",
+  "selectedAfterClick": "Выбран кадр #13 · frameX=234, frameY=0 · роль: Merge/transition frame · слои: sil=248 out=20 mat=198 det=30 le=0",
+  "selectedFrameInfo": "#013",
+  "layersSelectValue": "13",
+  "layersPreview": "http://127.0.0.1:5080/api/original/13.png",
+  "materialPresetCount": 6,
+  "materialAtlasBefore": "http://127.0.0.1:5080/api/atlas.png?v=1",
+  "materialAtlasAfter": "http://127.0.0.1:5080/api/atlas.png?v=2",
+  "materialAtlasChanged": true,
+  "overridesCount": "Активных переопределений: 1",
+  "selfTestText": "{\"presetName\":\"Rocky (web)\",\"frames\":183,\"opaquePx\":44192,\"geometryMismatch\":0,\"originalColorHits\":0,\"exportReloadMismatch\":0,\"ok\":true}",
+  "consoleLogs": [
+    "[2026-12-01T13:04:33.513Z] Information: Normalizing '_blazor' to 'http://127.0.0.1:5080/_blazor'.",
+    "[2026-12-01T13:04:33.537Z] Information: WebSocket connected to ws://127.0.0.1:5080/_blazor?id=50g--jRf_cAvG2XTysdHtA.",
+    "[2026-12-01T13:04:38.588Z] Information: Normalizing '_blazor' to 'http://127.0.0.1:5080/_blazor'.",
+    "[2026-12-01T13:04:38.596Z] Information: WebSocket connected to ws://127.0.0.1:5080/_blazor?id=xnnQ8xU0Z2IummmDkW8osQ.",
+    "[2026-12-01T13:04:42.070Z] Information: Normalizing '_blazor' to 'http://127.0.0.1:5080/_blazor'.",
+    "[2026-12-01T13:04:42.081Z] Information: WebSocket connected to ws://127.0.0.1:5080/_blazor?id=ZjH7NnUaUZPFoN7wx_BQwQ.",
+    "[2026-12-01T13:04:48.087Z] Information: Normalizing '_blazor' to 'http://127.0.0.1:5080/_blazor'.",
+    "[2026-12-01T13:04:48.096Z] Information: WebSocket connected to ws://127.0.0.1:5080/_blazor?id=N2rMY_rzwf2RYYm6jkpSSw.",
+    "[2026-12-01T13:04:54.208Z] Information: Normalizing '_blazor' to 'http://127.0.0.1:5080/_blazor'.",
+    "[2026-12-01T13:04:54.221Z] Information: WebSocket connected to ws://127.0.0.1:5080/_blazor?id=Jvo5V5cIfju7DkltS6JB5g."
+  ]
+}
